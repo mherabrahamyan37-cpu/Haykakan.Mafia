@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1440">
+<title>Հայկական Մաֆիա</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1440;--bg2:#1a0b3a;--red:#e0173a;--gold:#ffb830;--blue:#3b6cff;--ink:#fff;--mut:#b9c2ee;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Noto Sans Armenian",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh;min-height:100dvh;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:260px;height:260px;background:var(--red);top:-60px;left:-60px}
+.o2{width:300px;height:300px;background:var(--blue);bottom:-80px;right:-80px;animation-delay:-5s}
+.o3{width:200px;height:200px;background:var(--gold);top:45%;left:55%;opacity:.25;animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,-50px) scale(1.2)}}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;max-width:520px;margin:0 auto}
+.grp{display:flex;gap:6px}
+.pill{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+.pill.on{background:var(--gold);color:#241500;border-color:var(--gold)}
+.pill.off{opacity:.55;text-decoration:line-through}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:6px 18px 40px}
+.screen{display:none;text-align:center}
+.screen.show{display:block;animation:in .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.logo{font-size:64px;display:inline-block;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(224,23,58,.6))}
+@keyframes float{50%{transform:translateY(-10px) rotate(-6deg)}}
+h1{font-size:34px;font-weight:800;margin:6px 0 4px;letter-spacing:.2px;background:linear-gradient(90deg,#ff5a6e,var(--gold),#7aa2ff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+h2{margin:8px 0}
+.tag,.sub{color:var(--mut);margin:0 0 18px}
+.box{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;backdrop-filter:blur(10px);text-align:left}
+.box>b{display:block;margin-bottom:10px}
+.count{display:flex;align-items:center;justify-content:center;gap:22px}
+.count button{width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;font-weight:800;cursor:pointer;transition:transform .15s}
+.count button:active{transform:scale(.85)}
+.count output{font-size:36px;font-weight:800;min-width:48px;text-align:center;display:inline-block}
+.count output.bump{animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.35);color:var(--gold)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:8px 12px;font:600 14px inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.chip.sel{background:linear-gradient(135deg,var(--red),#ff6a3d);border-color:transparent;transform:scale(1.04);box-shadow:0 6px 18px rgba(224,23,58,.45)}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:16px;margin:10px 0;font:800 17px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--red),#ff6a3d);cursor:pointer;box-shadow:0 10px 26px rgba(224,23,58,.4);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:var(--glass);border:1px solid var(--line);box-shadow:none}
+.btn.gold{background:var(--gold);color:#241500;box-shadow:0 10px 26px rgba(255,184,48,.35)}
+.foot{color:var(--mut);font-size:13px;margin-top:16px}
+.prog{height:6px;background:var(--glass);border-radius:6px;overflow:hidden;margin:8px 0 18px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .5s}
+.scene{perspective:1000px;margin:10px auto 18px;width:min(280px,76vw);aspect-ratio:3/4}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.front{background:repeating-linear-gradient(45deg,#c4122f 0 12px,#a60f27 12px 24px);border:6px solid #fff}
+.front span{font-size:74px}
+.front b{background:#0b1440;padding:6px 14px;border-radius:12px;margin-top:10px}
+.front small{margin-top:8px;opacity:.9}
+.back{transform:rotateY(180deg);background:#fff8e8;color:#1a1030;border:6px solid var(--gold)}
+.back .w{font-size:32px;font-weight:800;word-break:break-word}
+.back .e{font-size:62px}
+.back.spy{background:#1a0612;color:#fff;border-color:var(--red)}
+.back.spy .w{color:#ff5a6e;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.big{font-size:60px;animation:float 3s ease-in-out infinite}
+.dare{min-height:110px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;text-align:center}
+.reveal{animation:in .5s}
+.modal{position:fixed;inset:0;z-index:5;background:rgba(5,8,30,.75);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(6px)}
+.modal.show{display:flex}
+.sheet{background:#141b52;border:1px solid var(--line);border-radius:24px;padding:20px;max-width:420px;max-height:85vh;overflow:auto;animation:in .45s}
+.sheet ol{padding-left:20px;line-height:1.55;color:#e3e8ff}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:6;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<div class="bar">
+  <div class="grp" id="langs">
+    <button class="pill" data-l="hy">ՀԱՅ</button>
+    <button class="pill" data-l="ru">РУС</button>
+    <button class="pill" data-l="en">ENG</button>
+  </div>
+  <div class="grp">
+    <button class="pill" id="snd" data-nosfx>🔊</button>
+    <button class="pill" id="vib" data-nosfx>📳</button>
+  </div>
+</div>
+
+<main>
+  <section class="screen show" id="s-setup">
+    <div class="logo">😈</div>
+    <h1 data-i="title"></h1>
+    <p class="tag" data-i="tag"></p>
+    <div class="box"><b data-i="players"></b>
+      <div class="count"><button id="minus">−</button><output id="num">5</output><button id="plus">+</button></div>
+    </div>
+    <div class="box"><b data-i="theme"></b><div class="chips" id="chips"></div></div>
+    <button class="btn" id="start" data-i="start"></button>
+    <button class="btn alt" id="rulesBtn" data-i="rules"></button>
+    <button class="btn alt" id="dareBtn" data-i="dare"></button>
+    <p class="foot" data-i="foot"></p>
+  </section>
+
+  <section class="screen" id="s-play">
+    <p class="sub" id="pl"></p>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="scene"><div class="card" id="card">
+      <div class="face front"><span>🃏</span><b data-i="turn"></b><small data-i="sure"></small></div>
+      <div class="face back" id="back"><div class="e" id="be"></div><div class="w" id="bw"></div></div>
+    </div></div>
+    <button class="btn" id="flip"></button>
+    <p class="foot" data-i="hint"></p>
+  </section>
+
+  <section class="screen" id="s-done">
+    <div class="big">✅</div>
+    <h2 data-i="done"></h2>
+    <p class="sub" data-i="donep"></p>
+    <div class="box reveal" id="rev" style="display:none;text-align:center"></div>
+    <button class="btn gold" id="show" data-i="reveal"></button>
+    <button class="btn alt" id="again" data-i="newg"></button>
+  </section>
+
+  <section class="screen" id="s-dare">
+    <div class="big">🎲</div>
+    <h2 data-i="dare"></h2>
+    <div class="box dare" id="dtxt" data-i="daret"></div>
+    <button class="btn gold" id="newd" data-i="newd"></button>
+    <button class="btn alt" id="back2" data-i="back"></button>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div class="sheet">
+  <h2 data-i="rt"></h2><ol id="rl"></ol>
+  <button class="btn" id="ok" data-i="ok"></button>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+hy:{title:"Հայկական Մաֆիա",tag:"Գուշակի՛ր՝ ով է լրտեսը։",players:"👥 Խաղացողների քանակը",theme:"🗂️ Բառերի թեման",all:"Բոլոր թեմաները",start:"🎮 Սկսել խաղը",rules:"📜 Կանոններ",dare:"🎲 Պատահական առաջադրանք",foot:"Խաղը նախատեսված է ընկերներով խաղալու համար 💜",hint:"Քարտերը բացեք հերթով ու հեռախոսը փոխանցեք հաջորդ խաղացողին։ Մի՛ թողեք, որ ուրիշները տեսնեն ձեր բառը։",pl:"Խաղացող",turn:"Քո հերթն է",sure:"Համոզվիր, որ մյուսները չեն նայում։",open:"👀 Բացել իմ քարտը",hide:"🔒 Փակել և փոխանցել",done:"Բոլորը տեսան իրենց քարտերը",donep:"Հիմա հերթով նկարագրեք ձեր բառը՝ առանց այն ուղիղ ասելու։ Քննարկեք ու քվեարկեք՝ ով է լրտեսը։",reveal:"🤫 Ցույց տալ լրտեսին (վերջում)",newg:"🔄 Նոր խաղ",daret:"Սեղմիր՝ առաջադրանք ստանալու համար։",newd:"Նոր առաջադրանք",back:"↩️ Վերադառնալ կարգավորումներին",spy:"Դու մաֆիա ես",spyis:"Լրտեսը՝ Խաղացող",word:"Բառը՝",rt:"📜 Խաղի կանոնները",ok:"Հասկացա",
+R:["Ընտրեք խաղացողների քանակն ու բառերի թեման։","Յուրաքանչյուրը հերթով բացում է իր քարտը՝ գաղտնի պահելով մյուսներից։","Բոլորը ստանում են նույն բառը, իսկ լրտեսի քարտի վրա գրվում է միայն՝ «Դու մաֆիա ես»։","Հերթով հարցեր տվեք ու նկարագրեք բառը՝ առանց այն ուղիղ ասելու։","Քննարկեք ու քվեարկեք՝ ով է լրտեսը։","Եթե գտնեք լրտեսին, նա կարող է փորձել գուշակել գաղտնի բառը։"],
+th:["Մրգեր","Բանջարեղեն","Ծաղիկներ","Մասնագիտություններ","Դպրոցական առարկաներ","Կենդանիներ","Առարկաներ","Վայրեր","Ուտելիքներ"],
+D:["Խոսիր 30 վայրկյան առանց «այո» և «ոչ» ասելու։","Նմանակիր որևէ կենդանու ձայնը։","Երգիր որևէ երգի մեկ տող։","Պարիր 10 վայրկյան։","Պատմիր զավեշտալի պատմություն։","Ասա որևէ լեզվաոլորան։"]},
+ru:{title:"Армянская Мафия",tag:"Угадай, кто шпион.",players:"👥 Количество игроков",theme:"🗂️ Тема слов",all:"Все темы",start:"🎮 Начать игру",rules:"📜 Правила",dare:"🎲 Случайное задание",foot:"Игра для друзей 💜",hint:"Открывайте карточки по очереди и передавайте телефон следующему игроку. Не показывайте своё слово другим.",pl:"Игрок",turn:"Твоя очередь",sure:"Убедись, что другие не смотрят.",open:"👀 Открыть мою карточку",hide:"🔒 Скрыть и передать",done:"Все увидели свои карточки",donep:"Теперь по очереди описывайте слово, не называя его прямо. Обсудите и проголосуйте, кто шпион.",reveal:"🤫 Показать шпиона (в конце)",newg:"🔄 Новая игра",daret:"Нажми, чтобы получить задание.",newd:"Новое задание",back:"↩️ Назад к настройкам",spy:"Ты мафия",spyis:"Шпион: игрок",word:"Слово:",rt:"📜 Правила игры",ok:"Понятно",
+R:["Выберите количество игроков и тему слов.","Каждый по очереди открывает свою карточку, никому её не показывая.","Все получают одно слово, а на карточке шпиона написано только «Ты мафия».","По очереди задавайте вопросы и описывайте слово, не называя его прямо.","Обсудите и проголосуйте, кто шпион.","Если шпиона нашли, он может попробовать угадать секретное слово."],
+th:["Фрукты","Овощи","Цветы","Профессии","Школьные предметы","Животные","Предметы","Места","Еда"],
+D:["Говори 30 секунд, не произнося «да» и «нет».","Изобрази звук любого животного.","Спой строчку из любой песни.","Танцуй 10 секунд.","Расскажи смешную историю.","Скажи любую скороговорку."]},
+en:{title:"Armenian Mafia",tag:"Guess who the spy is.",players:"👥 Number of players",theme:"🗂️ Word theme",all:"All themes",start:"🎮 Start game",rules:"📜 Rules",dare:"🎲 Random dare",foot:"A game made for playing with friends 💜",hint:"Open the cards one by one and pass the phone to the next player. Don't let anyone see your word.",pl:"Player",turn:"Your turn",sure:"Make sure nobody else is looking.",open:"👀 Open my card",hide:"🔒 Hide and pass",done:"Everyone has seen their card",donep:"Now take turns describing your word without saying it outright. Discuss and vote on who the spy is.",reveal:"🤫 Reveal the spy (at the end)",newg:"🔄 New game",daret:"Tap to get a dare.",newd:"New dare",back:"↩️ Back to settings",spy:"You are the mafia",spyis:"The spy: Player",word:"The word:",rt:"📜 How to play",ok:"Got it",
+R:["Choose the number of players and the word theme.","Each player opens their card in turn, keeping it secret.","Everyone gets the same word, but the spy's card only says “You are the mafia”.","Take turns asking questions and describing the word without saying it.","Discuss and vote on who the spy is.","If the spy is found, they can try to guess the secret word."],
+th:["Fruits","Vegetables","Flowers","Professions","School subjects","Animals","Objects","Places","Food"],
+D:["Talk for 30 seconds without saying “yes” or “no”.","Imitate any animal's sound.","Sing one line of any song.","Dance for 10 seconds.","Tell a funny story.","Say any tongue twister."]}
+};
+const TE=["🍎","🥕","🌸","👨‍⚕️","📚","🐾","🔑","📍","🍲"];
+const W=[
+[["Խնձոր","Яблоко","Apple"],["Տանձ","Груша","Pear"],["Խաղող","Виноград","Grape"],["Ծիրան","Абрикос","Apricot"],["Դեղձ","Персик","Peach"],["Նուռ","Гранат","Pomegranate"],["Բանան","Банан","Banana"],["Ելակ","Клубника","Strawberry"]],
+[["Լոլիկ","Помидор","Tomato"],["Վարունգ","Огурец","Cucumber"],["Կարտոֆիլ","Картофель","Potato"],["Գազար","Морковь","Carrot"],["Սոխ","Лук","Onion"],["Սխտոր","Чеснок","Garlic"],["Կաղամբ","Капуста","Cabbage"],["Պղպեղ","Перец","Pepper"]],
+[["Վարդ","Роза","Rose"],["Վարդակակաչ","Тюльпан","Tulip"],["Շուշան","Лилия","Lily"],["Երիցուկ","Ромашка","Daisy"],["Մանուշակ","Фиалка","Violet"],["Արևածաղիկ","Подсолнух","Sunflower"],["Նարգիզ","Нарцисс","Daffodil"],["Մեխակ","Гвоздика","Carnation"]],
+[["Բժիշկ","Врач","Doctor"],["Ուսուցիչ","Учитель","Teacher"],["Վարորդ","Водитель","Driver"],["Խոհարար","Повар","Chef"],["Ոստիկան","Полицейский","Police officer"],["Նկարիչ","Художник","Artist"],["Օդաչու","Пилот","Pilot"],["Հրշեջ","Пожарный","Firefighter"]],
+[["Մաթեմատիկա","Математика","Math"],["Պատմություն","История","History"],["Աշխարհագրություն","География","Geography"],["Կենսաբանություն","Биология","Biology"],["Ֆիզիկա","Физика","Physics"],["Քիմիա","Химия","Chemistry"],["Նկարչություն","Рисование","Art"],["Ֆիզկուլտուրա","Физкультура","PE"]],
+[["Շուն","Собака","Dog"],["Կատու","Кошка","Cat"],["Առյուծ","Лев","Lion"],["Փիղ","Слон","Elephant"],["Աղվես","Лиса","Fox"],["Գայլ","Волк","Wolf"],["Ձի","Лошадь","Horse"],["Արջ","Медведь","Bear"]],
+[["Սեղան","Стол","Table"],["Աթոռ","Стул","Chair"],["Հեռախոս","Телефон","Phone"],["Ժամացույց","Часы","Watch"],["Հայելի","Зеркало","Mirror"],["Դանակ","Нож","Knife"],["Հովանոց","Зонт","Umbrella"],["Բանալի","Ключ","Key"]],
+[["Դպրոց","Школа","School"],["Հիվանդանոց","Больница","Hospital"],["Օդանավակայան","Аэропорт","Airport"],["Շուկա","Рынок","Market"],["Լողափ","Пляж","Beach"],["Թատրոն","Театр","Theater"],["Գրադարան","Библиотека","Library"],["Այգի","Парк","Park"]],
+[["Խորոված","Шашлык","Kebab"],["Դոլմա","Долма","Dolma"],["Լավաշ","Лаваш","Lavash"],["Խաշ","Хаш","Khash"],["Պիցցա","Пицца","Pizza"],["Պանիր","Сыр","Cheese"],["Գաթա","Гата","Gata"],["Մածուն","Мацун","Yogurt"]]
+];
+const LI={hy:0,ru:1,en:2};
+let S={lang:"hy",snd:true,vib:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem("mafia")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("mafia",JSON.stringify(S))}catch(e){}};
+let G={n:5,theme:-1,i:0,spy:0,wi:0,ti:0,open:false};
+
+/* ---------- sound & vibration ---------- */
+let ac;
+function tone(f,d,t,v,s){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+(s||0);o.type=t||"sine";o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v||.15,n+.01);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)}catch(e){}}
+const SFX={tap:()=>tone(620,.09,"sine",.12),flip:()=>{tone(420,.12,"triangle",.14);tone(840,.16,"sine",.12,.08)},ok:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.22,"sine",.13,i*.09))},spy:()=>{tone(220,.3,"sawtooth",.1);tone(165,.4,"sawtooth",.1,.15)}};
+const HAP=(()=>{const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);l.style.cssText="position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none";document.body.appendChild(l);return l})();
+function buzz(p){if(navigator.vibrate){navigator.vibrate(p);return}
+ /* iPhone (iOS 17.4+): haptic via a hidden switch */
+ const n=Array.isArray(p)?Math.ceil(p.filter((_,i)=>i%2==0).length):1;
+ for(let k=0;k<n;k++)setTimeout(()=>{try{HAP.click()}catch(e){}},k*90)}
+function fb(k){if(S.snd&&SFX[k])SFX[k]();if(S.vib)buzz(k==="tap"?40:k==="spy"?[120,60,120,60,200]:[60,40,60])}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.hasAttribute("data-nosfx")&&!b.dataset.sfx)fb("tap")});
+
+/* ---------- ui ---------- */
+function setLang(l){S.lang=l;save();document.documentElement.lang=l;const t=T[l];document.title=t.title;
+ $$("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+ $$("#langs .pill").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+ $("#rl").innerHTML=t.R.map(r=>`<li>${r}</li>`).join("");
+ buildChips();draw()}
+function buildChips(){const t=T[S.lang];$("#chips").innerHTML=[`<button class="chip ${G.theme<0?"sel":""}" data-t="-1">🌐 ${t.all}</button>`].concat(t.th.map((n,i)=>`<button class="chip ${G.theme===i?"sel":""}" data-t="${i}">${TE[i]} ${n}</button>`)).join("")}
+function setSw(){$("#snd").classList.toggle("off",!S.snd);$("#vib").classList.toggle("off",!S.vib);$("#snd").textContent=S.snd?"🔊":"🔇"}
+function go(id){$$(".screen").forEach(s=>s.classList.remove("show"));$("#"+id).classList.add("show");scrollTo(0,0)}
+function confetti(){const c=["#e0173a","#ffb830","#3b6cff","#fff"];for(let i=0;i<40;i++){const d=document.createElement("i");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=c[i%4];d.style.animationDelay=Math.random()*.5+"s";d.style.animationDuration=1.4+Math.random()+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}}
+
+/* ---------- game ---------- */
+function draw(){const t=T[S.lang];if(!$("#s-play").classList.contains("show"))return;
+ $("#pl").textContent=`${t.pl} ${G.i+1} / ${G.n}`;$("#bar").style.width=(G.i/G.n*100)+"%";
+ $("#flip").textContent=G.open?t.hide:t.open;
+ const isSpy=G.i===G.spy,b=$("#back");b.classList.toggle("spy",isSpy);
+ $("#be").textContent=isSpy?"😈":TE[G.ti];$("#bw").textContent=isSpy?t.spy:W[G.ti][G.wi][LI[S.lang]]}
+function start(){G.ti=G.theme<0?Math.floor(Math.random()*W.length):G.theme;G.wi=Math.floor(Math.random()*W[G.ti].length);G.spy=Math.floor(Math.random()*G.n);G.i=0;G.open=false;$("#card").classList.remove("flip");$("#rev").style.display="none";go("s-play");draw()}
+$("#flip").onclick=()=>{
+ if(!G.open){G.open=true;$("#card").classList.add("flip");fb(G.i===G.spy?"spy":"flip");draw()}
+ else{G.open=false;$("#card").classList.remove("flip");G.i++;
+  if(G.i>=G.n){setTimeout(()=>{go("s-done");fb("ok");confetti()},350)}else setTimeout(draw,350);
+  $("#flip").textContent=T[S.lang].open;$("#bar").style.width=(G.i/G.n*100)+"%"}};
+$("#show").onclick=()=>{const t=T[S.lang],r=$("#rev");r.style.display="block";r.innerHTML=`<div class="big">😈</div><h2>${t.spyis} ${G.spy+1}</h2><p class="sub" style="margin:0">${t.word} <b>${W[G.ti][G.wi][LI[S.lang]]}</b></p>`;fb("spy")};
+$("#again").onclick=()=>go("s-setup");
+$("#start").onclick=()=>{fb("ok");start()};
+$("#plus").onclick=()=>chg(1);$("#minus").onclick=()=>chg(-1);
+function chg(d){G.n=Math.max(3,Math.min(15,G.n+d));const o=$("#num");o.textContent=G.n;o.classList.remove("bump");void o.offsetWidth;o.classList.add("bump")}
+$("#chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;G.theme=+c.dataset.t;buildChips()};
+$("#rulesBtn").onclick=()=>$("#modal").classList.add("show");
+$("#ok").onclick=()=>$("#modal").classList.remove("show");
+$("#dareBtn").onclick=()=>go("s-dare");
+$("#back2").onclick=()=>go("s-setup");
+$("#newd").onclick=()=>{const a=T[S.lang].D,e=$("#dtxt");e.classList.remove("reveal");void e.offsetWidth;e.classList.add("reveal");e.textContent=a[Math.floor(Math.random()*a.length)];fb("flip")};
+$$("#langs .pill").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$("#snd").onclick=()=>{S.snd=!S.snd;save();setSw();if(S.snd)SFX.tap()};
+$("#vib").onclick=()=>{S.vib=!S.vib;save();setSw();if(S.vib)buzz([80,50,80])};
+setSw();setLang(S.lang);
+</script>
+</body>
+</html>
